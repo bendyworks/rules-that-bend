@@ -11,7 +11,7 @@ repository into the story's plan file, where the resume-work skill
 do only these steps.
 
 **The notes go in the story's plan file, never in memory and never
-only in chat.** The plan-issue skill (bundled in this plugin) keeps
+only in chat.** The work-issue skill (bundled in this plugin) keeps
 plans at `.work/plans/<name>.md`. Look there first, then at
 `.claude/plans/<name>.md` for a plan made before `.work/` existed, and
 write to the file where it is. A project may keep them elsewhere.

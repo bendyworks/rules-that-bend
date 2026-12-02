@@ -15,7 +15,7 @@ require_relative 'cli_test_case'
 
 class SecretParagraphCopiesTest < Minitest::Test
   ROOT = File.expand_path('..', __dir__)
-  SKILLS = %w[gauntlet plan-issue architecture-survey].freeze
+  SKILLS = %w[gauntlet work-issue architecture-survey].freeze
   FIRST = "**Never print a secret's value.**"
   LAST = 'for how it is used.'
 

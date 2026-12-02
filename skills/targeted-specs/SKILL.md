@@ -16,7 +16,7 @@ Two boundaries keep this skill honest:
   rule calls for a suite-runner skill or the full gate, this skill
   substitutes only where the project's declared targeted mode says a
   subset may stand in -- mode-aware callers (the gauntlet's
-  gates and plan-issue's suite steps are examples, not a complete
+  gates and work-issue's suite steps are examples, not a complete
   list) route here on that declaration. On a project with no
   declaration, the full gate still means the full suite. And even
   under a declaration, a developer asking for a full run or for a
@@ -303,7 +303,7 @@ that gap is acceptable for this branch.
 ## Step 4 -- Include manual pins
 
 A story can pin specs that must run every time regardless of the diff.
-Look in the story's plan file -- the one the plan-issue skill (bundled in
+Look in the story's plan file -- the one the work-issue skill (bundled in
 this plugin) maintains for the branch, by convention
 `.work/plans/<branch-slug>.md`, or `.claude/plans/<branch-slug>.md` when
 it was made before `.work/` existed -- for this exact heading:

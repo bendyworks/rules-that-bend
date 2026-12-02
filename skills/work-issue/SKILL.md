@@ -1,9 +1,9 @@
 ---
-name: plan-issue
-description: Plan a story end-to-end -- interview the user about a tracker issue (Linear, Shortcut, or GitHub Issues), research the code, propose a plan, have a fresh reader challenge it, record it as a markdown file under `.work/plans/` and start working through the to-dos, then finish by confirming the work shipped and cleaning up the local branch. Use when the user says "let's plan a new issue", "let's work on a new issue", "plan this story", "challenge the plan", "record the plan", "write up the plan", "finish up the plan", "we shipped X, clean it up", or similar.
+name: work-issue
+description: Work a story from pickup to cleanup -- pick up a tracker issue (Linear, Shortcut, or GitHub Issues), interview the user and research the code, propose a plan and have a fresh reader challenge it, record it as a markdown file under `.work/plans/`, work its to-dos test-first through the full suite, the gauntlet, and a draft pull request, then once the work ships, confirm it and hand off to finished-issue-housekeeping. Use when the user says "let's work on a new issue", "work on <issue>", "let's plan a new issue", "plan this story", "challenge the plan", "record the plan", "write up the plan", "finish up the plan", "we shipped X, clean it up", or similar.
 ---
 
-# Plan an issue
+# Work an issue
 
 This skill covers the whole life of a story in four phases. Pick the one
 that matches the user's request:
@@ -30,7 +30,7 @@ already carry (test-first, small PRs, lint and tests passing, commit
 conventions, `- [ ]` and `- [x]` checkboxes) and never restates them. It
 holds this issue's why, what, and how.
 
-A project may place its own `.claude/skills/plan-issue/SKILL.md` in its
+A project may place its own `.claude/skills/work-issue/SKILL.md` in its
 repository. When one exists it replaces this skill entirely; never merge
 the two.
 
