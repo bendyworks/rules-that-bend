@@ -1,6 +1,6 @@
 ---
 name: work-issue
-description: Work a story from pickup to cleanup -- pick up a tracker issue (Linear, Shortcut, or GitHub Issues), interview the user and research the code, propose a plan and have a fresh reader challenge it, record it as a markdown file under `.work/plans/`, work its to-dos test-first through the full suite, the gauntlet, and a draft pull request, then once the work ships, confirm it and hand off to finished-issue-housekeeping. Use when the user says "let's work on a new issue", "work on <issue>", "let's plan a new issue", "plan this story", "challenge the plan", "record the plan", "write up the plan", "finish up the plan", "we shipped X, clean it up", or similar.
+description: Work a story from pickup to cleanup -- pick up a tracker issue (Linear, Shortcut, or GitHub Issues), interview the user and research the code, propose a plan and have a fresh reader challenge it, record it as a markdown file under `.work/plans/`, work its to-dos test-first through the full suite, the gauntlet, and a draft pull request, then once the work ships, confirm it and hand off to finished-issue-housekeeping. Use when the user says "let's work on a new issue", "let's plan a new issue", "plan this story", "challenge the plan", "record the plan", "write up the plan", "finish up the plan", "we shipped X, clean it up", or similar.
 ---
 
 # Work an issue
