@@ -390,6 +390,24 @@ the work is billed. This applies to a follow-up issue too.
 When the project declares one, `PRJ-NNN` is GitHub issue #NNN: read it
 with `gh`, never with `linear`.
 
+**Before reading the tracker, look for a plan already recorded for the
+issue: a story in flight is carried on, not planned again.** List
+`.work/plans/` and `.claude/plans/` for files whose names start with the
+issue's number or ID and a hyphen, in every form this skill composes
+(`NNN-`, `prj-NNN-`, `abc-NNN-`, case ignored), so `88-` never matches
+`188-`. Then take the first of these that fits:
+
+- **The user asks to replace the plan or start another one** (a
+  follow-up or a refactor; see "One issue, several plans"): carry on
+  with this phase.
+- **One match has a to-do not yet ticked:** stop, and invoke the
+  resume-work skill (bundled in this plugin) through the Skill tool,
+  with that file's name without `.md` as its argument.
+- **More than one match has a to-do not yet ticked:** list them and ask
+  which to resume, or whether this is new work.
+- **Every match has all its to-dos ticked:** that work is finished.
+  Say which plan it was, and carry on with this phase for the new work.
+
 - **Linear** (`linear.app/...` or `ABC-NNN`): the `linear` CLI bundled
   with this plugin (it needs Ruby and `LINEAR_API_TOKEN`), never raw
   curl.
