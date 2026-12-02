@@ -1,9 +1,9 @@
 ---
-name: plan-issue
-description: Plan a story end-to-end -- interview the user about a tracker issue (Linear, Shortcut, or GitHub Issues), research the code, propose a plan, have a fresh reader challenge it, record it as a markdown file under `.work/plans/` and start working through the to-dos, then finish by confirming the work shipped and cleaning up the local branch. Use when the user says "let's plan a new issue", "let's work on a new issue", "plan this story", "challenge the plan", "record the plan", "write up the plan", "finish up the plan", "we shipped X, clean it up", or similar.
+name: work-issue
+description: Work a story from pickup to cleanup -- pick up a tracker issue (Linear, Shortcut, or GitHub Issues), interview the user and research the code, propose a plan and have a fresh reader challenge it, record it as a markdown file under `.work/plans/`, work its to-dos test-first through the full suite, the gauntlet, and a draft pull request, then once the work ships, confirm it and hand off to finished-issue-housekeeping. Use when the user says "let's work on a new issue", "let's plan a new issue", "plan this story", "challenge the plan", "record the plan", "write up the plan", "finish up the plan", "we shipped X, clean it up", or similar.
 ---
 
-# Plan an issue
+# Work an issue
 
 This skill covers the whole life of a story in four phases. Pick the one
 that matches the user's request:
@@ -30,7 +30,7 @@ already carry (test-first, small PRs, lint and tests passing, commit
 conventions, `- [ ]` and `- [x]` checkboxes) and never restates them. It
 holds this issue's why, what, and how.
 
-A project may place its own `.claude/skills/plan-issue/SKILL.md` in its
+A project may place its own `.claude/skills/work-issue/SKILL.md` in its
 repository. When one exists it replaces this skill entirely; never merge
 the two.
 
@@ -389,6 +389,24 @@ the work is billed. This applies to a follow-up issue too.
 **Check for a declared issue key before matching the `ABC-NNN` form.**
 When the project declares one, `PRJ-NNN` is GitHub issue #NNN: read it
 with `gh`, never with `linear`.
+
+**Before reading the tracker, look for a plan already recorded for the
+issue: a story in flight is carried on, not planned again.** List
+`.work/plans/` and `.claude/plans/` for files whose names start with the
+issue's number or ID and a hyphen, in every form this skill composes
+(`NNN-`, `prj-NNN-`, `abc-NNN-`, case ignored), so `88-` never matches
+`188-`. Then take the first of these that fits:
+
+- **The user asks to replace the plan or start another one** (a
+  follow-up or a refactor; see "One issue, several plans"): carry on
+  with this phase.
+- **One match has a to-do not yet ticked:** stop, and invoke the
+  resume-work skill (bundled in this plugin) through the Skill tool,
+  with that file's name without `.md` as its argument.
+- **More than one match has a to-do not yet ticked:** list them and ask
+  which to resume, or whether this is new work.
+- **Every match has all its to-dos ticked:** that work is finished.
+  Say which plan it was, and carry on with this phase for the new work.
 
 - **Linear** (`linear.app/...` or `ABC-NNN`): the `linear` CLI bundled
   with this plugin (it needs Ruby and `LINEAR_API_TOKEN`), never raw

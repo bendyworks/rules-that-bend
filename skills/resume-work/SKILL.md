@@ -13,7 +13,7 @@ since then makes them wrong with no error.
 ## Steps
 
 1. **Find the plan.** The name given is the plan's filename without
-   `.md`; with no name, use the current branch's. The plan-issue skill (bundled in this plugin) keeps plans
+   `.md`; with no name, use the current branch's. The work-issue skill (bundled in this plugin) keeps plans
    at `.work/plans/<name>.md`. Look there first, then at
    `.claude/plans/<name>.md` for a plan made before `.work/` existed. A
    project may keep them elsewhere.
@@ -77,7 +77,7 @@ since then makes them wrong with no error.
 
 5. **Say what is waiting on the developer,** each item with its text
    or the path to it. An item the plan does not already hold as a
-   to-do becomes one, named for the developer, under the plan-issue
+   to-do becomes one, named for the developer, under the work-issue
    skill's rule for them (record Step 2).
 
 6. **Start the next to-do,** under the plan's own rules for working

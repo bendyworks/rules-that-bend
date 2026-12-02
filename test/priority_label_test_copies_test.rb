@@ -15,7 +15,7 @@ require_relative 'cli_test_case'
 
 class PriorityLabelTestCopiesTest < Minitest::Test
   ROOT = File.expand_path('..', __dir__)
-  SKILLS = %w[plan-issue finished-issue-housekeeping architecture-survey].freeze
+  SKILLS = %w[work-issue finished-issue-housekeeping architecture-survey].freeze
   FIRST = '- **The project declines them**'
   LAST = '- **Otherwise, the project has none.**'
   BULLET_LEADS = [
