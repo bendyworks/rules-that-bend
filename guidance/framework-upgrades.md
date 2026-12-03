@@ -92,7 +92,8 @@ suite does not run, not from the ones it already covers.** Login and
 the main happy path are usually well specced. The failures come from
 background jobs, uploads, PDF and image processing, mailers' rendered
 output, third-party calls, anything that shells out to a binary, and
-the deploy's release command.
+the deploy's release command (the step a deploy runs before serving
+traffic).
 
 List the app's entry points (routes, scheduled jobs, queues, the
 release command) and mark each as covered end to end by a spec or
@@ -109,23 +110,28 @@ automated test.
 
 ## The release command and production builds
 
-**Gem updates are checked against the release command and a
-production-mode asset build, since the suite runs neither.**
+**Dependency updates are checked against the release command, the
+step a deploy runs before serving traffic (a Heroku release phase, a
+pre-deploy migration job), and against a production-mode asset build,
+since the suite runs neither.**
 
-- **A gem's declared framework support is not proof it works.** Read
-  the source of the task the release command runs at the candidate
-  version. A migration gem once declared support for a Rails version
-  while its release task called a method that version did not have:
-  the suite and CI passed, and staging's release failed before running
-  a migration.
+- **A package's declared framework support is not proof it works.**
+  Read the source of the task the release command runs, at the
+  candidate version. A Ruby migration gem once declared support for a
+  Rails version while its release task called a method that version
+  did not have: the suite and CI passed, and staging's release failed
+  before running a migration.
 - **Until a spec runs the release command's task, the staging release
-  is its only test.** The promotion to production names the staging
-  release that ran the new bundle. Add that spec when the task comes
-  from a gem.
-- **Before a major version bump of a library other gems call, search
-  every bundled gem for what its changelog removed, then run a
-  production-mode asset build twice and a production-mode asset
-  lookup.** The suite never has a compiled asset manifest on disk.
+  is its only test.** Name the staging release that ran the new
+  dependencies in the description of the change that promotes them to
+  production. Add a spec that runs the release task, whether the task
+  is the app's own or comes from a package.
+- **Before a major version bump of a library other packages call,
+  search every installed package for what its changelog removed.**
+  Then run a production-mode asset build, a second one with the first
+  build's compiled manifest still on disk, and a production-mode asset
+  lookup. The suite never has a compiled manifest on disk, and a
+  removed option one package passes to another can fail only there.
 
 ## Check staging before smoke-testing on it
 
