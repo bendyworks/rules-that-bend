@@ -7,8 +7,9 @@
 These rules cover upgrading a framework (Rails, Django, Spring), a
 language runtime (Ruby, Node, Python), or a hosting platform (a
 Heroku stack, a managed database version), from the plan through any
-post-mortem. Read this file when that work starts. The examples are
-from Rails; the rules are not.
+post-mortem. Read this file when that work starts; its version
+thresholds also need a trigger of their own (see Keep versions
+current). The examples are from Rails; the rules are not.
 
 ## The upgrade owns the breakage it causes
 
@@ -56,13 +57,16 @@ These rules were tested with [OmbuLabs' rails-upgrade
 skill](https://github.com/ombulabs/claude-code_rails-upgrade-skill).
 Install it as a plugin rather than copying it: a copied skill stays at
 the version copied, with no notice when its source changes. To update
-an installed one, refresh the marketplace's listing with
-`claude plugin marketplace update ombulabs-ai`, then run
-`claude plugin update rails-upgrade@ombulabs-ai`.
+an installed one, refresh the marketplace's listing, update the
+plugin, and restart Claude Code, which loads the new version only on
+start:
 
 ```
-/plugin marketplace add ombulabs/claude-skills
-/plugin install rails-upgrade@ombulabs-ai
+claude plugin marketplace add ombulabs/claude-skills   # install, once
+claude plugin install rails-upgrade@ombulabs-ai
+
+claude plugin marketplace update ombulabs-ai           # update
+claude plugin update rails-upgrade@ombulabs-ai
 ```
 
 ## A setting that turns a fallback into an error
@@ -111,8 +115,9 @@ automated test.
 
 ## The release command and production builds
 
-**The package updates an upgrade brings, and any major version bump
-of a library, are checked against the release command, the step a
+**The package updates an upgrade brings, any major version bump of a
+library, and any update to the package that provides the release
+command's task are checked against the release command, the step a
 deploy runs before serving traffic (a Heroku release phase, a
 pre-deploy migration job), and, where the project builds assets,
 against a production-mode asset build, since the suite runs
@@ -128,8 +133,8 @@ neither.**
   is its only test.** Name the staging release that ran the new
   dependencies in the description of the change that promotes them to
   production. Add a spec that runs the release task, whether the task
-  is the app's own or comes from a package, in the upgrade pull
-  request itself.
+  is the app's own or comes from a package, in the pull request that
+  brings the update.
 - **Before a major version bump of a library other packages call,
   search every installed package for what its changelog removed.**
   Where the project builds assets, run a production-mode asset build,
@@ -144,10 +149,10 @@ neither.**
 path works there end to end.** Expired credentials, revoked keys, or
 missing seed data make a real upgrade failure look like a staging
 problem, and it gets dismissed. A broken staging is fixed or skipped,
-never smoke-tested through. Without a staging, run the checklist
-before the merge against a production-mode build on a developer's
-machine, using the development database and each service's test
-credentials, never production's.
+never smoke-tested through. Without a working staging, run the release
+command and then the checklist before the merge, against a
+production-mode build on a developer's machine, using the development
+database and each service's test credentials, never production's.
 
 ## Every search hit gets a spec
 
@@ -158,8 +163,9 @@ and coverage held". The upgrade is the moment a path is known to be
 both unspecced and changed. A new spec for a path that still works on
 the new version passes from its first run, so prove it fails the way
 the test-driven development guidance does for a behavior kept on
-purpose: add a line that breaks the path (a `raise` at its start), see
-the spec fail, then edit that line back out.
+purpose: add a line that makes the path do what the breaking change
+describes (return the new value, apply the new default, raise the new
+error), see the spec fail, then edit that line back out.
 
 ## Keep versions current
 
@@ -169,12 +175,12 @@ else decides when the work happens:
 
 - **Language runtime:** never on an end-of-life version. Start the
   next move when the current version leaves active support (security
-  fixes only for Ruby and Python, Maintenance LTS for an even-numbered
-  Node release).
+  fixes only for Ruby and Python, Maintenance LTS for Node). On Node,
+  stay on even-numbered releases: an odd-numbered one never gets LTS.
 - **Framework:** never on a release that no longer gets bug fixes, and
-  at most one release behind the latest minor release, counting
-  across major versions. A release one behind that has left its
-  bug-fix window fails the first test.
+  at most one minor version behind the latest, counting across major
+  versions. A version one behind that has left its bug-fix window
+  fails the first test.
 - **Hosting platform:** move to a new stack or managed-service version
   once it is generally available, well before the old one is
   deprecated.
