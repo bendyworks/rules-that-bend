@@ -162,9 +162,12 @@ does), keep each layer close to current so no deadline set by someone
 else decides when the work happens:
 
 - **Language runtime:** never on an end-of-life version. Start the
-  next move when the current version enters security-only maintenance.
+  next move when the current version leaves active support (security
+  fixes only for Ruby and Python, Maintenance LTS for Node).
 - **Framework:** never on a release that no longer gets bug fixes, and
-  no more than one minor version behind the latest.
+  at most one release behind the latest minor release, counting
+  across major versions (with 8.1 the latest, 8.0 is current enough
+  and 7.2 is not).
 - **Hosting platform:** move to a new stack or managed-service version
   once it is generally available, well before the old one is
   deprecated.
@@ -180,4 +183,7 @@ clears a deadline ahead of steps that do not need to come first. Once
 a chain is under way, start the next step as soon as the previous one
 has settled; a later deadline is the latest a step can land, not a
 reason to wait. Whenever an upgrade is planned, compare every layer's
-version with these thresholds and name what else is behind.
+version with these thresholds and name what else is behind. Reading
+this file only when an upgrade starts leaves a project that is behind
+with nobody planning one unchecked, so give the check a trigger of its
+own, such as a step in planning each story or a monthly review.
