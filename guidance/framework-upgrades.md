@@ -32,8 +32,8 @@ stays green says nothing about the paths it never runs.
 **Read the changelog of each component the project uses, at the
 target version, not only the release notes and the upgrade guide.**
 Those summaries are curated: a breaking change can get one line in a
-component's own changelog and no more than a line, or nothing, in the
-summaries, and a plan built from the summaries misses it.
+component's own changelog and, in the summaries, one line that is easy
+to miss or none at all.
 
 For Rails, read the `CHANGELOG.md` at the target version's tag for
 actionpack, actionview, activerecord, activesupport and railties, and
@@ -128,8 +128,8 @@ neither.**
   is its only test.** Name the staging release that ran the new
   dependencies in the description of the change that promotes them to
   production. Add a spec that runs the release task, whether the task
-  is the app's own or comes from a package. Where there is no staging,
-  or merging is the deploy, that spec runs before the merge.
+  is the app's own or comes from a package, in the upgrade pull
+  request itself.
 - **Before a major version bump of a library other packages call,
   search every installed package for what its changelog removed.**
   Where the project builds assets, run a production-mode asset build,
@@ -145,8 +145,9 @@ path works there end to end.** Expired credentials, revoked keys, or
 missing seed data make a real upgrade failure look like a staging
 problem, and it gets dismissed. A broken staging is fixed or skipped,
 never smoke-tested through. Without a staging, run the checklist
-against a production-mode build on a developer's machine before the
-merge.
+before the merge against a production-mode build on a developer's
+machine, using the development database and each service's test
+credentials, never production's.
 
 ## Every search hit gets a spec
 
@@ -155,9 +156,10 @@ that runs that exact path, or add one that does.** A spec for a
 neighboring path does not count, and neither does "the suite passes
 and coverage held". The upgrade is the moment a path is known to be
 both unspecced and changed. A new spec for a path that still works on
-the new version passes from its first run, so prove it fails by
-breaking the path on purpose, as the test-driven development guidance
-does for a behavior kept on purpose.
+the new version passes from its first run, so prove it fails the way
+the test-driven development guidance does for a behavior kept on
+purpose: add a line that breaks the path (a `raise` at its start), see
+the spec fail, then edit that line back out.
 
 ## Keep versions current
 
@@ -191,4 +193,5 @@ reason to wait. Whenever an upgrade is planned, compare every layer's
 version with these thresholds and name what else is behind. Reading
 this file only when an upgrade starts leaves a project that is behind
 with nobody planning one unchecked, so give the check a trigger of its
-own, such as a step in planning each story or a monthly review.
+own: a line in the always-loaded CLAUDE.md that sends story planning
+to this section, or a monthly review.
