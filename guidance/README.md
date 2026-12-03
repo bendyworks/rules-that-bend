@@ -23,6 +23,7 @@ practices apply to your work automatically.
 | [`ruby-style.md`](ruby-style.md) | Files that read top to bottom: the public interface first, one `private` section last (a project's own inline `private def` style wins), each helper below its first caller, new methods private unless something outside calls them, a whole-file reorder in its own move-only commit when touching a file laid out differently, and the two RuboCop settings (plus a to-do file for existing code) that make lint enforce it. | Ruby projects |
 | [`environments.md`](environments.md) | Staging and production are separate datasets: frame smoke tests, bug repros, and QA hand-offs as scenarios, never by production record IDs. | everything |
 | [`browser-checks.md`](browser-checks.md) | A planned browser check against staging, production, or a third-party app: create the tab, park it on the sign-in screen (or run the check when the right role is already signed in and the check only reads, or park it on the sign-out control when the wrong role is), name the role, point the developer at the tab, and keep the check outstanding until it runs and passes instead of substituting other evidence. | projects checked in a browser: staging, production, or third-party apps |
+| [`framework-upgrades.md`](framework-upgrades.md) | Framework, runtime, and platform upgrades: the upgrade pull request owns the breakage it causes in existing code, each component's changelog read and searched for, an upgrade skill checked against those changelogs with its gaps sent upstream, every call site swept when a new default turns a fallback into an error, a smoke checklist built from the paths no spec reaches, the release command and a production-mode asset build checked after gem updates, staging confirmed working before use, a spec for every search hit, and thresholds and sequencing for keeping versions current. Read on demand (see Keep it lean), not imported. | upgrade work |
 
 Every file opens with the same precedence rule: **if it conflicts with
 your project's own CLAUDE.md, rules files, or a team agreement, your
@@ -96,6 +97,16 @@ Claude adheres best when a session's total guidance stays around 200
 lines; imported files count against that budget. Import only the files
 you'll actually use, and feel free to trim in-repo copies -- deleting
 sections your team doesn't need is customizing, not vandalism.
+
+A file needed only for one kind of work, such as
+`framework-upgrades.md`, is better read when that work starts than
+imported into every session. Point at it from CLAUDE.md with a line
+such as "When planning or shipping a framework, runtime, or platform
+upgrade, read ~/.claude/bendyworks-guidance/guidance/framework-upgrades.md
+first." A team that copies files into its project keeps such a file
+outside `.claude/rules/`, where every file without a `paths:` scope
+loads in every session, for example in `docs/`, with the same kind of
+line pointing at it.
 
 ## Troubleshooting imports
 
