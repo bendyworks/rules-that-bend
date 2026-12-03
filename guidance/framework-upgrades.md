@@ -57,8 +57,9 @@ mid-upgrade and left for later is a gap the next upgrade hits again.
 
 These rules were tested with [OmbuLabs' rails-upgrade
 skill](https://github.com/ombulabs/claude-code_rails-upgrade-skill).
-Install it as a plugin, which `/plugin marketplace update ombulabs-ai`
-keeps current; a copied skill falls behind its source with no notice:
+Install it as a plugin, so `/plugin marketplace update ombulabs-ai`
+brings whichever version the marketplace has moved to; a copied skill
+stays at the version copied, with no notice when its source changes:
 
 ```
 /plugin marketplace add ombulabs/claude-skills
