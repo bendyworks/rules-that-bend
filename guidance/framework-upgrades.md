@@ -31,19 +31,16 @@ stays green says nothing about the paths it never runs.
 
 **Read the changelog of each component the project uses, at the
 target version, not only the release notes and the upgrade guide.**
-Those summaries are curated, and a breaking change often gets one
-line in a component's own changelog and nothing anywhere else.
+Those summaries are curated: a breaking change can get one line in a
+component's own changelog and no more than a line, or nothing, in the
+summaries, and a plan built from the summaries misses it.
 
 For Rails, read the `CHANGELOG.md` at the target version's tag for
 actionpack, actionview, activerecord, activesupport and railties, and
 for activejob, actionmailer, activestorage and actioncable where the
 app uses them. Search each for "Remove", "Deprecate", "No longer",
 "now raises", "now requires" and "Change", and add every hit that
-could touch the project to its search list. Rails 6.1's actionview
-changelog, for example, has one line removing support for relative
-paths in `render file:`. An upgrade whose search list came from the
-release notes and the upgrade guide missed it, and a page that
-rendered a file by relative path failed in production.
+could touch the project to its search list.
 
 Other ecosystems work the same way: read each upstream package's
 changelog, not its announcement post.
