@@ -40,9 +40,10 @@ for activejob, actionmailer, activestorage and actioncable where the
 app uses them. Search each for "Remove", "Deprecate", "No longer",
 "now raises", "now requires" and "Change", and add every hit that
 could touch the project to its search list. Rails 6.1's actionview
-changelog, for example, has a single line saying `render file:` no
-longer accepts a relative path, which the release notes did not
-mention clearly.
+changelog, for example, has one line removing support for relative
+paths in `render file:`. An upgrade whose search list came from the
+release notes and the upgrade guide missed it, and a page that
+rendered a file by relative path failed in production.
 
 Other ecosystems work the same way: read each upstream package's
 changelog, not its announcement post.
