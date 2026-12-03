@@ -156,7 +156,8 @@ else decides when the work happens:
 - **Hosting platform:** move to a new stack or managed-service version
   once it is generally available, well before the old one is
   deprecated.
-- **Libraries:** merge dependency-update pull requests promptly, leave
+- **Libraries:** work through dependency-update pull requests promptly,
+  with merging left to whoever the team's merge rule names; leave
   no security alert open, and give any held-back library a tracker
   issue saying why.
 
