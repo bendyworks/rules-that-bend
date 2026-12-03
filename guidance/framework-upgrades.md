@@ -166,5 +166,5 @@ end-of-life date** so it finishes months early. Put the step that
 clears a deadline ahead of steps that do not need to come first. Once
 a chain is under way, start the next step as soon as the previous one
 has settled; a later deadline is the latest a step can land, not a
-reason to wait. At the start of planning a story, compare the
-project's versions with these thresholds and name what is behind.
+reason to wait. Whenever an upgrade is planned, compare every layer's
+version with these thresholds and name what else is behind.

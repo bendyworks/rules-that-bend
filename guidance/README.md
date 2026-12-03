@@ -100,13 +100,15 @@ sections your team doesn't need is customizing, not vandalism.
 
 A file needed only for one kind of work, such as
 `framework-upgrades.md`, is better read when that work starts than
-imported into every session. Point at it from CLAUDE.md with a line
-such as "When planning or shipping a framework, runtime, or platform
-upgrade, read ~/.claude/bendyworks-guidance/guidance/framework-upgrades.md
-first." A team that copies files into its project keeps such a file
-outside `.claude/rules/`, where every file without a `paths:` scope
-loads in every session, for example in `docs/`, with the same kind of
-line pointing at it.
+imported into every session. With the clone and import setup, add a
+line to your personal `~/.claude/CLAUDE.md` such as "When planning or
+shipping a framework, runtime, or platform upgrade, or deciding what
+to upgrade next, read
+~/.claude/bendyworks-guidance/guidance/framework-upgrades.md first."
+A team that copies files into its project keeps such a file outside
+`.claude/rules/`, where every file without a `paths:` scope loads in
+every session, for example in `docs/`, and puts the same line, naming
+`docs/framework-upgrades.md`, in the project's CLAUDE.md.
 
 ## Troubleshooting imports
 
