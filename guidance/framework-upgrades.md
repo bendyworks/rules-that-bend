@@ -55,9 +55,10 @@ mid-upgrade and left for later is a gap the next upgrade hits again.
 These rules were tested with [OmbuLabs' rails-upgrade
 skill](https://github.com/ombulabs/claude-code_rails-upgrade-skill).
 Install it as a plugin rather than copying it: a copied skill stays at
-the version copied, with no notice when its source changes, while
-`claude plugin update rails-upgrade@ombulabs-ai` moves an installed
-one to the version its marketplace now lists.
+the version copied, with no notice when its source changes. To update
+an installed one, refresh the marketplace's listing with
+`claude plugin marketplace update ombulabs-ai`, then run
+`claude plugin update rails-upgrade@ombulabs-ai`.
 
 ```
 /plugin marketplace add ombulabs/claude-skills
@@ -166,11 +167,12 @@ else decides when the work happens:
 
 - **Language runtime:** never on an end-of-life version. Start the
   next move when the current version leaves active support (security
-  fixes only for Ruby and Python, Maintenance LTS for Node).
+  fixes only for Ruby and Python, Maintenance LTS for an even-numbered
+  Node release).
 - **Framework:** never on a release that no longer gets bug fixes, and
   at most one release behind the latest minor release, counting
-  across major versions (with 8.1 the latest, 8.0 is current enough
-  and 7.2 is not).
+  across major versions. A release one behind that has left its
+  bug-fix window fails the first test.
 - **Hosting platform:** move to a new stack or managed-service version
   once it is generally available, well before the old one is
   deprecated.
