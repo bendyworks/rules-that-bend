@@ -110,10 +110,12 @@ automated test.
 
 ## The release command and production builds
 
-**Dependency updates are checked against the release command, the
-step a deploy runs before serving traffic (a Heroku release phase, a
-pre-deploy migration job), and against a production-mode asset build,
-since the suite runs neither.**
+**The package updates an upgrade brings, and any major version bump
+of a library, are checked against the release command, the step a
+deploy runs before serving traffic (a Heroku release phase, a
+pre-deploy migration job), and, where the project builds assets,
+against a production-mode asset build, since the suite runs
+neither.**
 
 - **A package's declared framework support is not proof it works.**
   Read the source of the task the release command runs, at the
@@ -125,13 +127,15 @@ since the suite runs neither.**
   is its only test.** Name the staging release that ran the new
   dependencies in the description of the change that promotes them to
   production. Add a spec that runs the release task, whether the task
-  is the app's own or comes from a package.
+  is the app's own or comes from a package. Where there is no staging,
+  or merging is the deploy, that spec runs before the merge.
 - **Before a major version bump of a library other packages call,
   search every installed package for what its changelog removed.**
-  Then run a production-mode asset build, a second one with the first
-  build's compiled manifest still on disk, and a production-mode asset
-  lookup. The suite never has a compiled manifest on disk, and a
-  removed option one package passes to another can fail only there.
+  Where the project builds assets, run a production-mode asset build,
+  a second one with the first build's compiled manifest still on
+  disk, and a production-mode asset lookup. The suite never has a
+  compiled manifest on disk, and a removed option one package passes
+  to another can fail only there.
 
 ## Check staging before smoke-testing on it
 
@@ -139,7 +143,9 @@ since the suite runs neither.**
 path works there end to end.** Expired credentials, revoked keys, or
 missing seed data make a real upgrade failure look like a staging
 problem, and it gets dismissed. A broken staging is fixed or skipped,
-never smoke-tested through.
+never smoke-tested through. Without a staging, run the checklist
+against a production-mode build on a developer's machine before the
+merge.
 
 ## Every search hit gets a spec
 
