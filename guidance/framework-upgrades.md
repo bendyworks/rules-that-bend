@@ -153,7 +153,10 @@ merge.
 that runs that exact path, or add one that does.** A spec for a
 neighboring path does not count, and neither does "the suite passes
 and coverage held". The upgrade is the moment a path is known to be
-both unspecced and changed.
+both unspecced and changed. A new spec for a path that still works on
+the new version passes from its first run, so prove it fails by
+breaking the path on purpose, as the test-driven development guidance
+does for a behavior kept on purpose.
 
 ## Keep versions current
 
