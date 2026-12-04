@@ -62,7 +62,7 @@ Otherwise, build these as one story with its own pull request, in the app's own 
    - Each entry: a category label showing its word on a color (the app's badge style: New green, Improved blue, Fixed amber, Maintenance grey), the headline, the blurb, the key as plain text with no link, and the deploy date.
    - `?month=YYYY-MM` shows that month alone. `?maintenance=show|hide` shows or hides Maintenance entries for that view. Any other value of either is ignored, never an error.
    - The counts, the months shown and the no-entries line all follow the entries shown: hiding Maintenance drops them from each count, and a month left with none does not appear.
-5. **The maintenance choice, saved per user:** a boolean column on the model users sign in as (`hides_maintenance_changes`, default false), so Maintenance entries show unless the user hid them. One control on the page saves the choice and redirects to the page with the matching parameter. With no `maintenance` parameter, the saved choice applies; a link that carries one shows that view and leaves the reader's saved choice alone.
+5. **The maintenance choice, saved per user:** a boolean column on the model users sign in as (`shows_maintenance_changes`, default true, not null), so Maintenance entries show until the user hides them. One control on the page saves the choice and redirects to the page with the matching parameter. With no `maintenance` parameter, the saved choice applies; a link that carries one shows that view and leaves the reader's saved choice alone.
 
 **Four behaviors are kept on purpose, and a later reader would take each for a bug.** Give each a spec pinning it and a comment at the code saying it is intended and why:
 
