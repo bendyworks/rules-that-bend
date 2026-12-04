@@ -66,6 +66,10 @@ The `checks.yml` workflow that runs on pushes to `main` is not a step in the
 way: it verifies what installers already have and cannot withhold a commit
 from them, so a red run there is a bug to fix, not a deploy that failed.
 
+## Changelog
+
+This project does not keep a changelog.
+
 ## Tracker
 
 GitHub Issues is this repo's tracker of record. GitHub issues here are called

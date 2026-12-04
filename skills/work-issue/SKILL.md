@@ -334,6 +334,20 @@ create Step 2's first read shows decides:
 closed issue, on an already-claimed issue until the claim is settled, or
 on an issue in another repository. Record Step 3 never raises it.
 
+## Changelog (project-declared)
+
+**A project whose checked-in files say neither whether it keeps a
+changelog is asked once, in create Step 2's reply.** The changelog skill
+(bundled in this plugin) holds the two sentences a project answers with.
+One of them on the remote default branch after a fetch, or in an open
+pull request, is the answer: ask nothing.
+Recommend keeping one for a web app with a sign-in, and declining it for
+anything else, and say the answer becomes one sentence in the checked-in
+CLAUDE.md. Record either answer as that skill's declaration section says,
+never on the story's branch. On a project that keeps one, write each
+story's entry with that skill, the story in hand included when the
+answer was a yes given at its pickup.
+
 ---
 
 ## Phase: create
@@ -461,6 +475,10 @@ correct behavior gets its rename proposed in this step's reply (see the
 canonical-title section), unless this session filed it or it already has a
 branch or plan file. Look with `git branch -a`, after fetching the remote Step 3
 resolves, and in `.work/plans/` and `.claude/plans/`.
+
+On any tracker, a project whose checked-in files say neither whether it
+keeps a changelog gets that one question in this step's reply (see
+Changelog).
 
 ### Step 3 -- Research the code
 
