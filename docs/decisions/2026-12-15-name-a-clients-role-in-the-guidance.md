@@ -13,11 +13,11 @@ A decision a client or stakeholder makes needs its record to say who made it, so
 
 - **Put the role-not-name rule only in the skill, beside the template's `decided_by:` line.** Lost because a session that never loads the skill never reads it, and the dry runs showed sessions writing records from the guidance alone.
 - **Put the `decided_by:` line in the guidance as well.** Lost on length: with only the role clause in the guidance, every record named the client's role in its body, which tells a later reader who to ask.
-- **One clause in the guidance naming a client or stakeholder by role, never name; the `decided_by:` line in the skill's template.** Chosen.
+- **A sentence in the guidance naming a client or stakeholder by role, never name; the `decided_by:` line in the skill's template.** Chosen.
 
 ## Decision
 
-The guidance sentence that says what a record holds also says to name a client or stakeholder who decided by their role, never their name. The skill's template carries an optional `decided_by:` front matter line for the same role. With that text, 0 of 24 records named the client.
+After the sentence that says what a record holds, the guidance says that when a client or stakeholder made or approved the decision, the record names their role, never their name. The skill's template carries an optional `decided_by:` front matter line for the same role. With the guidance's first wording, 0 of 24 records named the client; with its final wording, 0 of 6 sessions writing from the guidance alone did, against 4 of 6 with the shipped text.
 
 ## Consequences
 
