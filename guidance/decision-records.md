@@ -7,11 +7,13 @@
 **When a decision that weighed sound alternatives is settled, and
 undoing it would take more than one small change, a later reader would
 likely take it for a mistake or propose an option it turned down, or the
-developer chose against what the session recommended, write its record without being asked, and say so
+developer, a client, or a stakeholder chose against what the session or
+the team recommended, write its record without being asked, and say so
 in one line:** one short file,
 `docs/decisions/YYYY-MM-DD-title-slug.md`, dated the day it is written,
-saying the options turned down and why each lost, on the branch whose
-work the decision shaped. A choice with one workable option needs no
+saying the options turned down and why each lost, and naming a client or
+stakeholder who decided by their role, never their name, on the branch
+whose work the decision shaped. A choice with one workable option needs no
 record. Dated names never collide between branches written in
 parallel. Where the bendyworks plugin is installed, its decision-records
 skill has the template.
