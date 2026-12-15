@@ -43,7 +43,7 @@ Record a decision when sound alternatives were weighed and at least one of these
    What follows: what gets easier, what gets harder, what would reopen it.
    ```
 
-   `issue:` is the tracker issue's URL, or its ID where the project's text uses IDs; leave the line out for work with no issue. `decided_by:` is for a decision a client or stakeholder made, so a later reader knows that reversing it means asking them: it names their role, never their name, since the client and others can often read the repository. Leave it out for a decision the team made on its own; for a team recommendation that a client or stakeholder approved, the line names their role. When the role was never given, ask the developer for it in the line that reports the record, and never guess one or use the name. Never name a private plan file, a session, or a person's chat.
+   `issue:` is the tracker issue's URL, or its ID where the project's text uses IDs; leave the line out for work with no issue. `decided_by:` is for a decision a client or stakeholder made, so a later reader knows that reversing it means asking them: it names their role, never their name, since the client and others can often read the repository. Leave it out for a decision the team made on its own; for a team recommendation that a client or stakeholder approved, the line names their role. When the role was never given, ask the developer for it, and never guess one or use the name; commit the record once they answer. Never name a private plan file, a session, or a person's chat.
 4. **Commit it with the work it shaped, or on its own commit on that branch, and say so in one line** naming the file. Where the story has a plan, add the file to the plan's list of records.
 
 ## Mode: supersede
