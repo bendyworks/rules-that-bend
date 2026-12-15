@@ -11,7 +11,7 @@ The options a team weighed, and why the others lost, are the part of a decision 
 
 ## The bar
 
-Record a decision when sound alternatives were weighed and at least one of these holds: undoing it later would take more than one small change; a later reader would likely take the result for a mistake, or propose an option that was turned down; or the developer chose against what the session recommended. A choice with one workable option needs no record; a comment explaining the code does not stand in for one, since it does not keep the options turned down. A behavior kept on purpose gets its spec and comment, as the test-driven development and code-comments guidance say, and a record as well when it meets this bar.
+Record a decision when sound alternatives were weighed and at least one of these holds: undoing it later would take more than one small change; a later reader would likely take the result for a mistake, or propose an option that was turned down; or the developer, a client, or a stakeholder chose against what the session or the team recommended. A choice with one workable option needs no record; a comment explaining the code does not stand in for one, since it does not keep the options turned down. A behavior kept on purpose gets its spec and comment, as the test-driven development and code-comments guidance say, and a record as well when it meets this bar.
 
 ## Mode: write
 
@@ -24,6 +24,7 @@ Record a decision when sound alternatives were weighed and at least one of these
    status: accepted
    date: 2026-12-14
    issue: https://github.com/acme/billing/issues/42
+   decided_by: the client's operations lead
    ---
    # Invoice Numbers Restart Each Year
 
@@ -42,12 +43,14 @@ Record a decision when sound alternatives were weighed and at least one of these
    What follows: what gets easier, what gets harder, what would reopen it.
    ```
 
-   `issue:` is the tracker issue's URL, or its ID where the project's text uses IDs; leave the line out for work with no issue. Never name a private plan file, a session, or a person's chat.
+   `issue:` is the tracker issue's URL, or its ID where the project's text uses IDs; leave the line out for work with no issue. `decided_by:` is for a decision a client or stakeholder made, so a later reader knows that reversing it means asking them: it names their role, never their name, since the client and others can often read the repository. Leave it out for a decision the team made on its own; for a team recommendation that a client or stakeholder approved, the line names their role. When the role was never given, ask the developer for it, and never guess one or use the name; commit the record once they answer. Never name a private plan file, a session, or a person's chat.
 4. **Commit it with the work it shaped, or on its own commit on that branch, and say so in one line** naming the file. Where the story has a plan, add the file to the plan's list of records.
 
 ## Mode: supersede
 
 A record is never rewritten to say something else. Write the new decision as a new record whose front matter adds `supersedes: <old file name>`, and whose Context says what changed. In the old record, change only `status: superseded` and add `superseded_by: <new file name>`. Both edits go in one commit.
+
+**When the old record says a client or stakeholder made or approved the decision, in its `decided_by:` line or its text, the reversal is theirs to agree to.** Before committing the change or writing the new record, tell the developer the old record names that role, and ask whether the person in that role has agreed. Write the new record once the developer says they have, naming the role in its `decided_by:` line.
 
 ## Mode: find
 
