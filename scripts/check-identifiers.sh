@@ -7,16 +7,18 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-SCAN="skills bin scripts test guidance README.md CONTRIBUTING.md .github .claude-plugin"
+SCAN="skills bin scripts test guidance docs README.md CONTRIBUTING.md .github .claude-plugin"
 
 fail=0
 
 # Tracker-style issue IDs other than the sanctioned placeholders (ABC-, SC-).
 # Common technical tokens (UTF-8, ISO-8601, RFC-2822, CVE-..., SHA-256) are
-# allowed. Filtering happens per match (-o), so an allowed token on the same
+# allowed. This repository's own RTB- key is allowed in its dated decision
+# records, which cite the issue each decision served. Filtering happens per match (-o), so an allowed token on the same
 # line as a forbidden ID cannot mask it.
 if grep -rnoE '\b[A-Z]{2,5}-[0-9]{1,6}\b' $SCAN 2>/dev/null \
-  | grep -vE ':(ABC|SC|UTF|ISO|RFC|CVE|SHA|MD|CRC)-[0-9]+$' ; then
+  | grep -vE ':(ABC|SC|UTF|ISO|RFC|CVE|SHA|MD|CRC)-[0-9]+$' \
+  | grep -vE '^docs/decisions/[0-9]{4}-[0-9]{2}-[0-9]{2}-[^/:]+\.md:[0-9]+:RTB-[0-9]+$' ; then
   echo "FAIL: tracker-style issue IDs found (use the ABC-NNN placeholder)."
   fail=1
 fi
