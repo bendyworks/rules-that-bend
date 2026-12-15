@@ -75,5 +75,5 @@ One file per decision this project settled, with the options weighed and why the
 - Records about a subject: `grep -il '<term>' docs/decisions/2*.md`
 - The pull request that added one: `git log --diff-filter=A -- docs/decisions/<file>`
 
-A record is never rewritten to say something else: a reversal is a new record that supersedes the old one.
+A record is never rewritten to say something else: a reversal is a new record whose `supersedes:` line names the old one, and the old record changes only its front matter, to `status: superseded` with a `superseded_by:` line naming the new one, so either record leads to the other.
 ```
