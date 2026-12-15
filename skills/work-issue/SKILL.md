@@ -348,6 +348,20 @@ never on the story's branch. On a project that keeps one, write each
 story's entry with that skill, the story in hand included when the
 answer was a yes given at its pickup.
 
+## Decision records
+
+**Unless the project's checked-in CLAUDE.md, or a rules file every
+session loads, declines decision records, each decision a story settles
+that meets the bar in the decision-records skill (bundled in this
+plugin) gets a record, written with that skill on the branch whose work
+the decision shaped: on a stack, that layer's branch.** One settled in the interview or the challenge is a
+to-do in the plan; one settled later, mid-story, in a gauntlet answer,
+or in pull request review, is new work added in record Step 4, and
+reaches that layer's pull request before it merges, as a new record or
+one that supersedes the old. The plan lists the records its story wrote
+under a `## Decision records` heading, which the first record adds; a
+record never names the plan.
+
 ---
 
 ## Phase: create
@@ -645,9 +659,12 @@ Draft a plan with:
 an item out still numbers the plan's to-dos consecutively.
 Where the plan has stack layers, items 1 to 3 repeat for each layer.
 
-1. **Run the project's full lint and test suite once**, with its
-   complete output captured to a uniquely named log under `/tmp` and
-   never re-run to re-read it. Use a suite-runner skill or script where
+1. **Run the project's full lint and test suite once**, after checking
+   that each decision this layer's work shaped that meets the
+   decision-records bar has its record on the branch (see Decision
+   records), so the suite and the gauntlet read those records. Capture its complete output to
+   a uniquely named log under `/tmp`, and never re-run it to re-read
+   it. Use a suite-runner skill or script where
    one is available. In Targeted Spec Verification Mode (declared in the
    project's CLAUDE.md or rules files), run the targeted-specs skill
    (bundled in this plugin) and act on its verdict line; a verdict from
@@ -956,7 +973,10 @@ each group of them:
    answer given to the gauntlet, in its batch or a triage pick, add
    the two to-dos and tick them from the gauntlet's final pinning
    commit, writing `unproved: <why>` beside the spec's when the
-   gauntlet marks the pin so.
+   gauntlet marks the pin so. A decision settled now that meets the
+   decision-records bar is new work too (see Decision records): its
+   record's to-do is listed and worked before the first ship-tail item
+   not yet started.
 5. Show the user the updated to-do list with its numbers.
 6. Say how many lines this layer has changed, measured against the layer
    below and leaving out generated files, and how that compares with its
