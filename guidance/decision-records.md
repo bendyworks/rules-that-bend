@@ -13,10 +13,11 @@ in one line:** one short file,
 `docs/decisions/YYYY-MM-DD-title-slug.md`, dated the day it is written,
 saying the options turned down and why each lost, on the branch whose
 work the decision shaped. When a client or stakeholder made or
-approved the decision, the record names their role, never their name.
-A choice with one workable option needs no record. Dated names never
-collide between branches written in parallel. Where the bendyworks
-plugin is installed, its decision-records skill has the template.
+approved the decision, the record names their role, never their name,
+and when nobody gave the role, ask the developer for it. A choice with
+one workable option needs no record. Dated names never collide between
+branches written in parallel. Where the bendyworks plugin is installed,
+its decision-records skill has the template.
 
 A project that declines records says so in its checked-in CLAUDE.md or
 a rules file every session loads:
