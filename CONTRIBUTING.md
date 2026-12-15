@@ -32,7 +32,9 @@ description, a whole new audit lane in gauntlet.
    ```
 
 2. **No client or personal identifiers.** Use the neutral `ABC-NNN` form
-   for tracker-ID examples, `teammate@example.com` for emails, and
+   for tracker-ID examples (this repository's own `RTB-NNN` may name
+   the issue a record under `docs/decisions/` served),
+   `teammate@example.com` for emails, and
    `${CLAUDE_PLUGIN_ROOT}` or relative paths instead of absolute
    home-directory paths. CI enforces the patterns; you are responsible
    for anything a pattern can't catch (a client's name in prose, a

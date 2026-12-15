@@ -87,8 +87,9 @@ This repo is public and its history is permanent. No client names, other
 projects' tracker IDs (use the neutral `ABC-NNN` form), personal email
 addresses, or absolute home-directory paths -- in code, prose, commits, or PR
 descriptions. This repo's own `RTB-NNN`, the older `CS-NNN`, and `#NNN` are
-fine in commits, PR titles, and PR descriptions; shipped skills and guidance
-still use placeholders.
+fine in commits, PR titles, and PR descriptions, and `RTB-NNN` in the dated
+decision records under `docs/decisions/`; shipped skills and guidance still
+use placeholders.
 CONTRIBUTING.md has the full rule and the checks that enforce the mechanical
 half of it.
 
