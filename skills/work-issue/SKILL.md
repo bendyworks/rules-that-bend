@@ -876,7 +876,9 @@ Mirror the plan's to-dos into the task list with `TaskCreate`:
     to-do is complete once it is handed off.
 - **Each thing the session waits on the developer for is a to-do of its
   own, named for them:** a review and merge, an answer to a question or
-  a question batch (the gauntlet's included), a sign-in. `13. Dana:
+  a question batch (the gauntlet's included), a sign-in, and a client's
+  or stakeholder's answer to a question sent them outside the session,
+  which the developer relays. `13. Dana:
   review and merge #45`, with the name the developer goes by in the
   conversation, else the first name in `git config user.name`. Create
   it before sending the message that hands off or asks, as new work
