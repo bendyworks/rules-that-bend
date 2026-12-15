@@ -50,6 +50,8 @@ Record a decision when sound alternatives were weighed and at least one of these
 
 A record is never rewritten to say something else. Write the new decision as a new record whose front matter adds `supersedes: <old file name>`, and whose Context says what changed. In the old record, change only `status: superseded` and add `superseded_by: <new file name>`. Both edits go in one commit.
 
+**When the old record has a `decided_by:` line, the reversal is theirs to agree to.** Before committing the change or writing the new record, tell the developer the old record names that role, and ask whether the person in that role has agreed. Write the new record once the developer says they have, naming the role in its `decided_by:` line.
+
 ## Mode: find
 
 Before proposing a change to code a record covers, or when someone asks why the code is shaped a way, search the records:
